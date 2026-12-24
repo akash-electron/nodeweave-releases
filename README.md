@@ -26,6 +26,8 @@ The macOS build is ad-hoc signed; the Windows builds are not code-signed yet, so
 - **RAM pool for GGUF models** — turn on **Shared AI** on the laptops lending memory, then run a GGUF job with **Share layers across RAM pool**. Layers spread across the paired laptops; more laptops add capacity for bigger models.
 - **Shared folders as drives** — lend a folder under **Pool** and mount it on a paired Mac like a USB drive. No open file-sharing port, no admin password; it uses the same encrypted links.
 - Distributed CPU jobs across Windows and Mac: TypeScript builds, WASM, Blender frames, Ollama and custom tools.
+- **In-app update check** — the footer checks this releases page after launch and every 12 hours; when a newer version exists it shows **Update vX available** with release notes and an **Open download page** button. Updates are a manual download and replace; settings and pairings stay.
+- **MCP server for Claude and other agents** — included in the app binary over stdio. Register it with `claude mcp add nodeweave -- "/Applications/NodeWeave.app/Contents/MacOS/nodeweave-core" mcp` (Windows: `NodeWeave.exe mcp`) while NodeWeave is open, and an agent can see the cluster, submit and wait for jobs, spread batches across paired laptops, run GGUF layers across the RAM pool, mount drives and check updates.
 
 ## Quick start
 
@@ -39,6 +41,7 @@ Full setup, VPN pairing and troubleshooting notes are in the [NodeWeave README](
 
 ## Releases
 
+- **v0.3.1** — MCP server built in (19 tools to inspect the cluster, divide jobs across laptops, wait for results, mount drives and check updates) and in-app update check in the footer.
 - **v0.3.0** — shared pool: fastest-route links across cable, Ethernet, Wi-Fi and VPN; RAM pool for GGUF layers; shared folders mounted as drives on macOS; Pool page with live link speed.
 - **v0.2.0** — private VPN pairing, Full potential hardware controls, custom tools, parallel jobs and live resource meters.
 
