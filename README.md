@@ -41,7 +41,8 @@ Full setup, VPN pairing and troubleshooting notes are in the [NodeWeave README](
 
 ## Releases
 
-- **v0.3.1** — MCP server built in (19 tools to inspect the cluster, divide jobs across laptops, wait for results, mount drives and check updates) and in-app update check in the footer.
+- **v0.3.2** — **Refresh** button on Overview and Pool, **Reconnect now** on offline laptop cards (re-checks every paired laptop, re-sends discovery and re-measures links), `nodeweave_refresh` MCP tool, and a clearer offline message with last-seen time.
+- **v0.3.1** — MCP server built in (20 tools to inspect the cluster, divide jobs across laptops, wait for results, mount drives and check updates) and in-app update check in the footer.
 - **v0.3.0** — shared pool: fastest-route links across cable, Ethernet, Wi-Fi and VPN; RAM pool for GGUF layers; shared folders mounted as drives on macOS; Pool page with live link speed.
 - **v0.2.0** — private VPN pairing, Full potential hardware controls, custom tools, parallel jobs and live resource meters.
 
