@@ -25,7 +25,9 @@ The macOS build is ad-hoc signed; the Windows builds are not code-signed yet, so
 - **Fastest link wins** — every paired laptop keeps its cable, Ethernet, Wi-Fi and VPN addresses. NodeWeave measures them and uses the fastest working route, moving to the next if one stops answering. Plug a Thunderbolt / USB4 cable between two Macs and it is picked up automatically.
 - **RAM pool for GGUF models** — turn on **Shared AI** on the laptops lending memory, then run a GGUF job with **Share layers across RAM pool**. Layers spread across the paired laptops; more laptops add capacity for bigger models.
 - **Shared folders as drives** — lend a folder under **Pool** and mount it on a paired Mac like a USB drive. No open file-sharing port, no admin password; it uses the same encrypted links.
-- Distributed CPU jobs across Windows and Mac: TypeScript builds, WASM, Blender frames, Ollama and custom tools.
+- **Blender on one computer only** — paired laptops render animation frames with their own CPU and GPU without having Blender. NodeWeave sends them a temporary copy of the official release, checked against blender.org, and deletes it after a day without use.
+- **Borrow a Mac** — use a Mac that has nothing installed, through the Remote Login built into macOS (**Pair device → No install**).
+- Distributed jobs across Windows and Mac: TypeScript builds, WASM, Blender frames, Ollama and custom tools.
 - **In-app updates** — the footer checks this releases page after launch and every 12 hours. When a newer version exists it shows **Update vX available**: **Update now** downloads the right build, verifies it against `SHA256SUMS` (and the macOS signature), installs it in place and restarts NodeWeave automatically. Settings, pairings and shared folders stay. A **Download page** button is there as a fallback.
 - **MCP server for Claude and other agents** — included in the app binary over stdio. Register it with `claude mcp add nodeweave -- "/Applications/NodeWeave.app/Contents/MacOS/nodeweave-core" mcp` (Windows: `NodeWeave.exe mcp`) while NodeWeave is open, and an agent can see the cluster, submit and wait for jobs, spread batches across paired laptops, run GGUF layers across the RAM pool, mount drives and check updates.
 
@@ -41,6 +43,7 @@ Full setup, VPN pairing and troubleshooting notes are in the [NodeWeave README](
 
 ## Releases
 
+- **v0.4.0** — paired laptops render Blender frames without having Blender installed; borrow a Mac with nothing installed over Remote Login; one weak laptop no longer fails a render.
 - **v0.3.3** — **Update now** in-app installer: downloads the right release, verifies SHA256SUMS and macOS signature, swaps the app bundle (macOS) or portable folder (Windows) and restarts itself. Fallback Download page.
 - **v0.3.2** — **Refresh** button on Overview and Pool, **Reconnect now** on offline laptop cards (re-checks every paired laptop, re-sends discovery and re-measures links), `nodeweave_refresh` MCP tool, and a clearer offline message with last-seen time.
 - **v0.3.1** — MCP server built in (20 tools to inspect the cluster, divide jobs across laptops, wait for results, mount drives and check updates) and in-app update check in the footer.
